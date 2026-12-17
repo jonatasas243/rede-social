@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar no X</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* LADO ESQUERDO */
+
+        .login {
+            width: 50%;
+            padding: 32px 72px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin-bottom: 58px;
+        }
+
+        .form {
+            width: 384px;
+            max-width: 100%;
+        }
+
+        .btn {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #dadce0;
+            border-radius: 30px;
+            background: #f7f9f9;
+            color: #000;
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #e6e6e6;
+        }
+
+        .icon {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .google {
+            font-weight: bold;
+            font-size: 23px;
+            background: conic-gradient(
+                #4285f4 0deg 90deg,
+                #34a853 90deg 180deg,
+                #fbbc05 180deg 240deg,
+                #ea4335 240deg 315deg,
+                #4285f4 315deg
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* DIVISOR */
+
+        .divider {
+            display: flex;
+            align-items: center;
+            color: #777;
+            gap: 8px;
+            margin: 2px 0 24px;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #333;
+        }
+
+        /* CAMPO DE EMAIL */
+
+        .input-box {
+            width: 100%;
+            height: 62px;
+            border: 2px solid #1d9bf0;
+            border-radius: 5px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            color: #1d9bf0;
+            font-size: 12px;
+            pointer-events: none;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 23px 9px 5px;
+            font-size: 16px;
+        }
+
+        /* BOTÃO CONTINUAR */
+
+        .continue {
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 30px;
+            background: #292929;
+            color: #777;
+            font-size: 16px;
+            cursor: not-allowed;
+        }
+
+        .continue:enabled {
+            background: #fff;
+            color: #000;
+            cursor: pointer;
+        }
+
+        .continue:enabled:hover {
+            background: #ddd;
+        }
+
+        /* TERMOS */
+
+        .terms {
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 18px;
+            color: #71767b;
+            text-align: center;
+        }
+
+        .terms a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        /* LADO DIREITO */
+
+        .right {
+            width: 50%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-x {
+            width: 85%;
+            max-width: 490px;
+            height: auto;
+            opacity: 0.65;
+        }
+
+        /* CARD QR CODE */
+
+        .qr-card {
+            position: absolute;
+            right: 5%;
+            bottom: 6%;
+            background: #151515;
+            border: 1px solid #333;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center;
+            z-index: 3;
+            width: 240px;
+        }
+
+        .qr-card p {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .qr-placeholder {
+            background: white;
+            color: black;
+            width: 135px;
+            height: 135px;
+            margin: auto;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-placeholder span {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 900px) {
+            .login {
+                width: 100%;
+                padding: 40px 24px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            h1 {
+                width: 384px;
+                max-width: 100%;
+                font-size: 52px;
+            }
+
+            .right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 44px;
+                margin-bottom: 40px;
+            }
+
+            .login {
+                padding: 35px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ÁREA DE LOGIN -->
+        <main class="login">
+
+            <h1>
+                Acontecendo<br>
+                agora.
+            </h1>
+
+            <div class="form">
+
+                <!-- TELEFONE -->
+                <button class="btn" type="button">
+                    <span class="icon">☎</span>
+                    Continuar com telefone
+                </button>
+
+                <!-- GOOGLE -->
+                <button class="btn" type="button" onclick="abrirGoogle()">
+                    <span class="google">G</span>
+                    Continuar com o Google
+                </button>
+
+                <!-- APPLE -->
+                <button class="btn" type="button">
+                    <span class="icon">&#63743;</span>
+                    Continuar com a Apple
+                </button>
+
+                <!-- DIVISOR -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="input-box">
+                    <label for="email">
+                        E-mail ou nome de utilizador
+                    </label>
+
+                    <input
+                        type="text"
+                        id="email"
+                        name="email"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <!-- CONTINUAR -->
+                <button class="continue" type="button" disabled>
+                    Continuar
+                </button>
+
+                <!-- TERMOS -->
+                <p class="terms">
+                    Ao continuar, concordas com os nossos
+                    <a href="#">Termos de Serviço</a>,
+                    <a href="#">Política de Privacidade</a>
+                    e
+                    <a href="#">Uso de cookies</a>.
+                </p>
+
+            </div>
+        </main>
+
+        <!-- ÁREA DIREITA -->
+        <div class="right">
+
+            <!-- LOGO X -->
+            <svg
+                class="logo-x"
+                viewBox="0 0 500 500"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Logo X"
+                role="img"
+            >
+                <path
+                    d="M20 0 H165 L285 170 L435 0 H480 L305 200
+                       L490 500 H345 L210 300 L45 500 H0
+                       L190 270 Z
+                       M80 32 L370 468 H425 L145 32 Z"
+                    fill="none"
+                    stroke="#555"
+                    stroke-width="3"
+                />
+            </svg>
+
+            <!-- QR CODE -->
+            <div class="qr-card">
+
+                <p>Escaneie para obter o aplicativo</p>
+
+                <div class="qr-placeholder">
+                    <span>𝕏</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<script>
+    function abrirGoogle() {
+        window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

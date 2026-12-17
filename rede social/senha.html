@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="senha.css">
+</head>
+<body>
+
+    <main>
+        <div class="container">
+
+            <!-- LADO ESQUERDO -->
+            <div class="esquerda">
+
+                <div class="logo"><img src="imagens/img1.png"></div>
+
+                <h1>Olá!</h1>
+
+                <div class="conta">
+                    <span class="usuario">●</span>
+                    <span>Minha conta</span>
+                    <span>▼</span>
+                </div>
+
+            </div>
+
+            <!-- LADO DIREITO -->
+            <div class="direita">
+
+                <div class="campo">
+                    <label for="senha">Digite sua senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder=" "
+                    >
+                </div>
+
+                <div class="mostrar">
+                    <input type="checkbox" id="mostrarSenha">
+                    <label for="mostrarSenha">Mostrar senha</label>
+                </div>
+
+                <div class="botoes">
+                    <a href="#">Tentar de outro jeito</a>
+                    <button type="button" onclick="window.location.href='index.html'">Avançar</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+            <span>Português (Brasil)　⌄</span>
+            <span>Ajuda　 Privacidade　 Termos</span>
+        </footer>
+    </main>
+
+    <script>
+        const checkbox = document.getElementById("mostrarSenha");
+        const senha = document.getElementById("senha");
+
+        checkbox.addEventListener("change", function () {
+            senha.type = this.checked ? "text" : "password";
+        });
+    </script>
+
+</body>
+</html>

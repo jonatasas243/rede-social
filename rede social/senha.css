@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f4f9;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+main {
+    width: 960px;
+    max-width: 95%;
+}
+
+/* CAIXA BRANCA */
+
+.container {
+    background-color: white;
+    border-radius: 28px;
+
+    width: 100%;
+    min-height: 384px;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding: 40px;
+    gap: 40px;
+}
+
+/* LADO ESQUERDO */
+
+.esquerda {
+    width: 50%;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+
+    color: white;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.esquerda h1 {
+    font-size: 36px;
+    font-weight: 400;
+
+    margin-top: 30px;
+    margin-bottom: 16px;
+
+    color: #202124;
+}
+
+/* CONTA */
+
+.conta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid #747775;
+    border-radius: 30px;
+
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+.usuario {
+    color: #444746;
+    font-size: 18px;
+}
+
+/* LADO DIREITO */
+
+.direita {
+    width: 50%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 116px;
+}
+
+/* CAMPO DE SENHA */
+
+.campo {
+    position: relative;
+}
+
+.campo input {
+    width: 100%;
+    height: 56px;
+
+    border: 2px solid #0b57d0;
+    border-radius: 4px;
+
+    padding: 15px;
+    font-size: 16px;
+
+    outline: none;
+}
+
+.campo label {
+    position: absolute;
+
+    top: -8px;
+    left: 12px;
+
+    background-color: white;
+    padding: 0 5px;
+
+    font-size: 12px;
+    color: #0b57d0;
+}
+
+/* MOSTRAR SENHA */
+
+.mostrar {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-top: 12px;
+
+    font-size: 14px;
+}
+
+.mostrar input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* BOTÕES */
+
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 30px;
+    margin-top: auto;
+}
+
+.botoes a {
+    color: #0b57d0;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.botoes button {
+    background-color: #0b57d0;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    padding: 12px 25px;
+
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.botoes button:hover {
+    background-color: #0842a0;
+}
+
+/* RODAPÉ */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 25px 16px;
+
+    font-size: 12px;
+    color: #444746;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .container {
+        flex-direction: column;
+        padding: 28px;
+        gap: 10px;
+    }
+
+    .esquerda,
+    .direita {
+        width: 100%;
+    }
+
+    .direita {
+        padding-top: 25px;
+        min-height: 230px;
+    }
+
+    .botoes {
+        gap: 15px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
